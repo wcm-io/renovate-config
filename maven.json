@@ -8,5 +8,14 @@
   "enabledManagers": [
     "maven",
     "github-actions"
+  ],
+  "packageRules": [
+    {
+      "description": "Use Google US Maven Central mirror to avoid rate limiting",
+      "matchDatasources": ["maven"],
+      "registryUrls": [
+        "https://maven-central.storage-download.googleapis.com/maven2"
+      ]
+    }
   ]
 }
