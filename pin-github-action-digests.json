@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Pin digests of external GitHub actions, but not of the GitHub actions published by wcm.io",
+  "extends": [
+    "helpers:pinGitHubActionDigests"
+  ],
+  "packageRules": [
+    {
+      "description": "GitHub actions published by wcm.io are referenced by their version tag (e.g. v1)",
+      "matchDepTypes": ["action"],
+      "matchPackageNames": ["wcm-io-devops/**"],
+      "pinDigests": false
+    }
+  ]
+}
